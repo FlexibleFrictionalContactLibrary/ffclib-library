@@ -8,13 +8,14 @@
   <img height="200px" src="./Global/CardilloCxx/chute/chute_hardest.png" alt="chute" title="chute"><br/>
   <img height="200px" src="./Global/CardilloCxx/cilia_walker/cilia_walker_hardest.png" alt="cilia_walker" title="cilia_walker">
   <img height="200px" src="./Global/CardilloCxx/domino/domino_hardest.png" alt="domino" title="domino">
-  <img height="200px" src="./Global/CardilloCxx/leaning_tower/leaning_tower_hardest.png" alt="leaning_tower" title="leaning_tower"><br/>
+  <img height="200px" src="./Global/CardilloCxx/domino_cube/domino_cube_hardest.png" alt="domino_cube" title="domino_cube"><br/>
+  <img height="200px" src="./Global/CardilloCxx/leaning_tower/leaning_tower_hardest.png" alt="leaning_tower" title="leaning_tower">
   <img height="200px" src="./Global/CardilloCxx/net_detailed/net_detailed_hardest.png" alt="net_detailed" title="net_detailed">
-  <img height="200px" src="./Global/CardilloCxx/net_wires/net_wires_hardest.png" alt="net_wires" title="net_wires">
-  <img height="200px" src="./Global/CardilloCxx/printer3d/printer3d_hardest.png" alt="printer3d" title="printer3d"><br/>
+  <img height="200px" src="./Global/CardilloCxx/net_wires/net_wires_hardest.png" alt="net_wires" title="net_wires"><br/>
+  <img height="200px" src="./Global/CardilloCxx/printer3d/printer3d_hardest.png" alt="printer3d" title="printer3d">
   <img height="200px" src="./Global/CardilloCxx/rubber_band/rubber_band_hardest.png" alt="rubber_band" title="rubber_band">
-  <img height="200px" src="./Global/CardilloCxx/slinky/slinky_hardest.png" alt="slinky" title="slinky">
-  <img height="200px" src="./Global/CardilloCxx/stacked_spheres/stacked_spheres_hardest.png" alt="stacked_spheres" title="stacked_spheres"><br/>
+  <img height="200px" src="./Global/CardilloCxx/slinky/slinky_hardest.png" alt="slinky" title="slinky"><br/>
+  <img height="200px" src="./Global/CardilloCxx/stacked_spheres/stacked_spheres_hardest.png" alt="stacked_spheres" title="stacked_spheres">
   <img height="200px" src="./Global/CardilloCxx/strandbeest/strandbeest_hardest.png" alt="strandbeest" title="strandbeest">
 </div>
 
@@ -57,7 +58,7 @@ As in fclib-library, the files are under `Global/<producer>/<family>/`. Each fam
 | `<family>_<step>.hdf5` | one problem: time step `step` of the run, from t to t + h, with the producer's solution (`/solution`) and its warm start (`/guesses/1`) |
 | `manifest.csv` | one row per file: step, time, h, θ, sizes (`nv`, `nc`, `nb`, nonzeros of `M`, `H`, `G`, `C`), file size, and the producer's solver, law, iterations, solve time and residuals |
 | `run.cfg` | the producer's configuration of the run, with the overrides of the export at its end |
-| `<family>_hardest.png` | the step with the most solver iterations: bodies colored by speed, contact percussions as arrows |
+| `<family>_hardest.png` | the run at one of its hardest moments, its caption names the step or time: bodies colored by speed, contact percussions as arrows |
 
 The 50 files of a family are the 50 steps of the run with the most solver iterations.
 
@@ -74,9 +75,10 @@ elasticity is in the compliant bilateral rows.
 | `chute` | cubes, spheres, cylinders and cones sliding down a chute into a tray | 22,041–61,346 | 13,800–37,200 | 2,376–16,318 | 0 | – | 2.5e-5 s, 0.6 | 163 MB |
 | `cilia_walker` | ciliary walkers on flexible cilia (rods) on a vertically vibrated plate | 551–19,769 | 1,962 | 109–201 | 3,756 | 3,600 | 1e-4 s, 0.6 | 15 MB |
 | `domino` | collapsing domino tower, 1,696 rigid bodies | 1,295–2,880 | 10,176 | 7,126–11,133 | 0 | – | 1e-3 s, 1 | 122 MB |
+| `domino_cube` | collapsing block of dominoes, 27,136 rigid bodies | 94, 1,831–2,163 | 162,816 | 115,801–216,281 | 0 | – | 1e-3 s, 0.5 | 1.7 GB |
 | `leaning_tower` | two towers of slender blocks stacked with a lateral offset | 2–2,606 | 276 | 106–250 | 0 | – | 5e-4 s, 1 | 5 MB |
-| `net_detailed` | pull test on five rockfall net rings, every wire a Cosserat rod | 0–99 | 18,360 | 340–1,276 | 18,360 | all | 1e-4 s, 1 | 85 MB |
-| `net_wires` | drop test of a block on a rockfall ring net (10 × 10 + 9 × 9 rings), every wire a Cosserat rod | 0–62 | 670,458 | 7,240 | 669,016 | all | 1e-4 s, 1 | 2.1 GB |
+| `net_detailed` | pull test on five rockfall net rings, every wire a Cosserat rod | 584–4,489 | 18,360 | 2,097–3,429 | 18,360 | all | 1e-4 s, 1 | 153 MB |
+| `net_wires` | an 850 kg rock and 25 smaller ones dropped on a rockfall ring net (10 × 10 + 9 × 9 rings), every wire a Cosserat rod | 2,025–3,348 | 670,458 | 65,949–82,183 | 669,016 | all | 1e-4 s, 1 | 4.4 GB |
 | `printer3d` | CoreXY 3D printer, belts as Cosserat rods | 2–39,980 | 12,744 | 128–177 | 12,746 | 12,516 | 1e-4 s, 0.8 | 53 MB |
 | `rubber_band` | rubber bands (Cosserat rods) with self-contact | 1,935–3,107 | 5,760 | 76–246 | 5,760 | all | 1e-4 s, 0.6 | 29 MB |
 | `slinky` | slinky on a staircase, a Cosserat rod of 825 elements with self-contact | 27–1,465 | 4,956 | 3,009–7,155 | 4,950 | all | 5e-4 s, 0.6 | 154 MB |
@@ -85,8 +87,8 @@ elasticity is in the compliant bilateral rows.
 
 All families are under `Global/CardilloCxx/`. Ranges are over the 50 files of a family.
 
-**Stored solutions.** CardilloCxx's condensed solver with Coulomb's law; `strandbeest`: QOCO with the convexified
-law. `manifest.csv` lists, per file, the solver's iterations, its solve time and the natural map of the contact law
+**Stored solutions.** CardilloCxx's condensed solver with Coulomb's law; `domino_cube`: projected Jacobi with
+Coulomb's law; `strandbeest`: QOCO with the convexified law. `manifest.csv` lists, per file, the solver's iterations, its solve time and the natural map of the contact law
 (`natural_map`, `natural_map_coulomb`; CardilloCxx's weighting) and the bilateral residual. These are the accuracies
 of a time-stepping run, not reference solutions to high accuracy.
 
