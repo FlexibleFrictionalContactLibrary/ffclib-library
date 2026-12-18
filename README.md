@@ -106,3 +106,7 @@ any HDF5 reader works; the layout is fclib's (`/fclib_global/M`, `H`, `G`, `C` a
 Units are SI (m, kg, s, rad). Rigid body velocities are (v, ω), with ω in the body frame. `r` and `λ` are
 percussions (N s). `/fclib_global/info/description` names the producer's version, the scene, the step and the
 stored solution.
+
+## License
+
+Apache License 2.0 (`LICENSE`), as ffclib and fclib.
